@@ -16,6 +16,7 @@ const linkGroups = [
     title: "Company",
     links: [
       { href: "/services", label: "Services" },
+      { href: "/guides", label: "Guides" },
       { href: siteConfig.cloudUrl, label: "Hotzonex Cloud (hotspot software)" },
       { href: "/about", label: "About" },
       { href: "/contact", label: "Contact" },
