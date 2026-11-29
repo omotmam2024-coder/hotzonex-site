@@ -68,7 +68,7 @@ const organizationJsonLd = {
   "@id": `${siteConfig.url}/#organization`,
   name: siteConfig.name,
   url: siteConfig.url,
-  logo: `${siteConfig.url}/brand/hotzonex-logo-512.png`,
+  logo: `${siteConfig.url}/brand/hotzonex-mark-512.png`,
   email: siteConfig.contact.email,
   telephone: siteConfig.contact.phone,
   address: { "@type": "PostalAddress", addressLocality: "Juba", addressCountry: "SS" },

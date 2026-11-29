@@ -1,12 +1,12 @@
 /**
  * Generates the site's logo files from the original artwork in img/logo.png.
  *
- * The original is a 1024px, 1.8 MB PNG with a lot of transparent margin — far too
- * heavy to load on every page. This crops it to the badge, then writes small,
+ * The original is the HX mark of the company logo (the one Hotzonex Cloud uses), a 1254px PNG —
+ * far too heavy to load on every page. This crops it to the mark, then writes small,
  * compressed copies for each place a logo appears:
  *
- *   public/brand/hotzonex-logo.png      256px  header, footer, 404 page
- *   public/brand/hotzonex-logo-512.png  512px  social preview card, search engines
+ *   public/brand/hotzonex-mark.png      256px  header, footer, 404 page
+ *   public/brand/hotzonex-mark-512.png  512px  social preview card, search engines
  *   src/app/icon.png                    192px  browser tab and Android home screen
  *   src/app/apple-icon.png              180px  iPhone home screen (white background)
  *   src/app/favicon.ico            16/32/48px  legacy favicon
@@ -17,6 +17,7 @@
  *
  *   src/assets/office/<crop>.jpg        imported by src/lib/office-images.ts
  *
+ * Images are cached by name: give the public/brand files a new name when the logo changes.
  * Run `npm run brand` after replacing either original, then commit the outputs.
  */
 import fs from "node:fs";
@@ -117,8 +118,8 @@ async function main() {
     outputs.push(`${relative} (${(data.length / 1024).toFixed(1)} KB)`);
   };
 
-  write("public/brand/hotzonex-logo.png", await png(sharp(badge).resize(256, 256)).toBuffer());
-  write("public/brand/hotzonex-logo-512.png", await png(sharp(badge).resize(512, 512)).toBuffer());
+  write("public/brand/hotzonex-mark.png", await png(sharp(badge).resize(256, 256)).toBuffer());
+  write("public/brand/hotzonex-mark-512.png", await png(sharp(badge).resize(512, 512)).toBuffer());
   write("src/app/icon.png", await png(sharp(badge).resize(192, 192)).toBuffer());
 
   // iOS ignores transparency on home-screen icons and fills it with black.

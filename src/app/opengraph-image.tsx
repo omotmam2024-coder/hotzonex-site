@@ -13,7 +13,7 @@ export const contentType = "image/png";
 /** The preview card shown when a Hotzonex link is shared on WhatsApp, Facebook or X. */
 export default async function OpengraphImage() {
   // Rendered at build time, so the logo is read from disk and inlined as a data URI.
-  const logo = await readFile(join(process.cwd(), "public/brand/hotzonex-logo-512.png"));
+  const logo = await readFile(join(process.cwd(), "public/brand/hotzonex-mark-512.png"));
   const logoSrc = `data:image/png;base64,${logo.toString("base64")}`;
 
   const facts = [
@@ -36,8 +36,23 @@ export default async function OpengraphImage() {
           color: "#ffffff",
         }}
       >
-        {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse renders plain <img>, not next/image */}
-        <img src={logoSrc} alt="" width={330} height={330} style={{ position: "absolute", right: 64, top: 150 }} />
+        {/* The mark is dark blue: the white tile keeps it readable on the blue card. */}
+        <div
+          style={{
+            position: "absolute",
+            right: 64,
+            top: 120,
+            width: 330,
+            height: 330,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            borderRadius: 48,
+            background: "#ffffff",
+          }}
+        >
+          <img src={logoSrc} alt="" width={290} height={290} />
+        </div>
         <div style={{ display: "flex", alignItems: "center", fontSize: 44, fontWeight: 800, letterSpacing: -1 }}>
           <span>HOTZONEX</span>
           <span style={{ marginLeft: 14, color: "#f5a01e" }}>Wi-Fi</span>
