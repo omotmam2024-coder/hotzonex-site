@@ -38,12 +38,7 @@ export default function LocationsPage() {
       <section className="mt-12 grid gap-6 lg:grid-cols-3">
         {siteConfig.locations.map((location) => (
           <article key={location.slug} className="flex flex-col rounded-2xl border border-border bg-card p-6">
-            <div className="flex items-start justify-between gap-3">
-              <h2 className="text-2xl font-extrabold text-foreground">{location.name}</h2>
-              <span className="shrink-0 rounded-full bg-success/10 px-2 py-1 text-xs font-semibold text-success">
-                {location.status}
-              </span>
-            </div>
+            <h2 className="text-2xl font-extrabold text-foreground">{location.name}</h2>
 
             <dl className="mt-5 space-y-3 text-sm text-muted-foreground">
               <div><dt className="inline font-semibold text-foreground">Hours: </dt><dd className="inline">{location.hours}</dd></div>

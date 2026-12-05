@@ -29,13 +29,14 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background">
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-6 px-4 py-3 sm:px-6 lg:px-8">
-        <Link href="/" className="flex items-center gap-3 text-foreground">
-          {/* The name beside it labels the link, so the badge itself stays decorative (alt=""). */}
+        <Link href="/" className="flex shrink-0 items-center gap-3 text-foreground">
+          {/* The name labels the link, so the badge itself stays decorative (alt=""). On the narrowest phones
+              the name is visually hidden to leave room for the WhatsApp button, but still names the link. */}
           <Image src="/brand/hotzonex-mark.png" alt="" width={44} height={44} preload className="h-11 w-11" />
-          <span className="font-display text-xl font-bold tracking-tight">{siteConfig.name}</span>
+          <span className="sr-only font-display text-xl font-bold tracking-tight min-[380px]:not-sr-only">{siteConfig.name}</span>
         </Link>
 
-        <nav className="hidden items-center gap-7 md:flex" aria-label="Main navigation">
+        <nav className="hidden items-center gap-5 md:flex lg:gap-7" aria-label="Main navigation">
           {navItems.map((item) => (
             <Link
               key={item.href}
@@ -53,22 +54,24 @@ export function Header() {
           ))}
         </nav>
 
-        <Button size="sm" asChild className="hidden md:inline-flex">
-          <a href={whatsappUrl} target="_blank" rel="noreferrer">
-            WhatsApp us
-          </a>
-        </Button>
+        <div className="flex items-center gap-1">
+          <Button size="sm" asChild>
+            <a href={whatsappUrl} target="_blank" rel="noreferrer">
+              WhatsApp us
+            </a>
+          </Button>
 
-        <Button
-          variant="ghost"
-          size="icon"
-          className="md:hidden"
-          aria-label={menuOpen ? "Close menu" : "Open menu"}
-          aria-expanded={menuOpen}
-          onClick={() => setMenuOpen((open) => !open)}
-        >
-          {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </Button>
+          <Button
+            variant="ghost"
+            size="icon"
+            className="md:hidden"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </Button>
+        </div>
       </div>
 
       {menuOpen && (

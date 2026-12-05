@@ -68,8 +68,8 @@ export default function ContactPage() {
 
           <h2 className="mt-5 text-3xl font-extrabold text-foreground">Message us on WhatsApp</h2>
           <p className="mt-3 text-base leading-7 text-muted-foreground">
-            WhatsApp is the fastest way to reach the Hotzonex team. Send us your question and we will reply during
-            working hours — {siteConfig.contact.hours.toLowerCase()}.
+            WhatsApp is the fastest way to reach the Hotzonex team. Send us your question and we will reply{" "}
+            {siteConfig.contact.hours.toLowerCase()}.
           </p>
 
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
