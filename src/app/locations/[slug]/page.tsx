@@ -44,12 +44,7 @@ export default async function LocationDetailPage({ params }: { params: Promise<{
 
       <article>
         <div>
-          <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-            <h1 className="text-4xl font-extrabold sm:text-5xl">{location.name}</h1>
-            <span className="rounded-full bg-success/10 px-3 py-1 text-sm font-semibold text-success">
-              {location.status}
-            </span>
-          </div>
+          <h1 className="mb-8 text-4xl font-extrabold sm:text-5xl">{location.name}</h1>
           <div className="grid gap-8 lg:grid-cols-2">
             <div className="space-y-6">
               <dl className="space-y-4 text-sm text-muted-foreground">

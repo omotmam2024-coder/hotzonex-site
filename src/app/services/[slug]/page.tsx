@@ -90,7 +90,7 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
                 {service.externalUrl ? (
                   <a href={service.externalUrl}>{service.cta}</a>
                 ) : (
-                  <Link href="/contact">{service.cta}</Link>
+                  <Link href={("ctaHref" in service && service.ctaHref) || "/contact"}>{service.cta}</Link>
                 )}
               </Button>
               <Button variant="outline" asChild>
