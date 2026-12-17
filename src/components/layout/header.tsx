@@ -90,8 +90,10 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <Button asChild className="hidden sm:inline-flex">
-            <Link href="/contact#quote">Request a quote</Link>
+          <Button asChild size="sm" className="sm:h-11 sm:px-5">
+            <Link href="/contact#quote">
+              Get a quote
+            </Link>
           </Button>
           <Button
             variant="ghost"

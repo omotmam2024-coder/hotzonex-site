@@ -2,6 +2,7 @@ import Link from "next/link";
 import {
   ArrowRight,
   Cctv,
+  Cloud,
   Code,
   Globe,
   Headset,
@@ -26,6 +27,7 @@ export const serviceIcons: Record<ServiceIcon, LucideIcon> = {
   cctv: Cctv,
   headset: Headset,
   code: Code,
+  cloud: Cloud,
 };
 
 /** Section heading with a small label above it. */

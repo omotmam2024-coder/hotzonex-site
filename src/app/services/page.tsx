@@ -22,7 +22,7 @@ export default function ServicesPage() {
           <p className="eyebrow">Services</p>
           <h1 className="mt-2 text-4xl font-black sm:text-5xl">Everything your organization needs to stay connected</h1>
           <p className="mt-5 max-w-xl text-lg leading-8">
-            Six services, one team. We plan the work with you, install it properly and support it afterwards, whether
+            One team, from the connection to the software. We plan the work with you, install it properly and support it afterwards, whether
             it is one office or a compound with several buildings.
           </p>
         </div>
@@ -37,7 +37,7 @@ export default function ServicesPage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6 lg:px-8 lg:pb-24" aria-label="All services">
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {siteConfig.services.map((service) => (
             <li key={service.slug}>
               <ServiceCard service={service} />

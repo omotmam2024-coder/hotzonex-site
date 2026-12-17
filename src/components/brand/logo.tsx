@@ -1,15 +1,19 @@
+import Image from "next/image";
+
 import { cn } from "@/lib/utils";
 
 /**
- * The Hotzonex IT Solutions logo: the H mark (public/brand/hotzonex-mark.svg) beside
- * the name. `tone` sets the text colour for light or dark backgrounds.
+ * The Hotzonex IT Solutions logo: the HX mark (the one Hotzonex Cloud uses, made by
+ * `npm run brand` from img/logo.png) beside the name. `tone` sets the colours for light or
+ * dark backgrounds; on dark ones the mark sits on a white tile so its blue stays readable.
  */
 export function Logo({ tone = "dark", className }: { tone?: "dark" | "light"; className?: string }) {
   return (
     <span className={cn("flex items-center gap-2.5", className)}>
       {/* The name beside it labels the logo, so the mark itself is decorative. */}
-      {/* eslint-disable-next-line @next/next/no-img-element -- a 600-byte SVG needs no image optimisation */}
-      <img src="/brand/hotzonex-mark.svg" alt="" width={40} height={40} className="h-10 w-10 shrink-0" />
+      <span className={cn("flex h-11 w-11 shrink-0 items-center justify-center", tone === "light" && "rounded-xl bg-white")}>
+        <Image src="/brand/hotzonex-mark.png" alt="" width={44} height={44} preload className={tone === "light" ? "h-9 w-9" : "h-11 w-11"} />
+      </span>
       <span className="flex flex-col leading-none">
         <span
           className={cn(

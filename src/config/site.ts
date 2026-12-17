@@ -1,6 +1,6 @@
 import type { SiteImage } from "@/lib/images";
 
-export type ServiceIcon = "globe" | "satellite" | "network" | "router" | "cctv" | "headset" | "code";
+export type ServiceIcon = "globe" | "satellite" | "network" | "router" | "cctv" | "headset" | "code" | "cloud";
 
 export type Service = {
   slug: string;
@@ -19,6 +19,8 @@ export type Service = {
   faqs: { question: string; answer: string }[];
   /** An optional extra paragraph shown at the end of the service page. */
   note?: { title: string; text: string };
+  /** A button to another site, shown beside "Request a quote" (e.g. Hotzonex Cloud). */
+  externalLink?: { label: string; href: string };
 };
 
 export type Industry = {
@@ -243,6 +245,34 @@ const services: Service[] = [
     keywords: ["website design Juba", "web development South Sudan", "software development Juba"],
     faqs: [],
   },
+  {
+    slug: "hotzonex-cloud-hotspot-software",
+    title: "Hotzonex Cloud hotspot software",
+    shortTitle: "Hotzonex Cloud",
+    icon: "cloud",
+    image: "counter",
+    summary:
+      "Our own app for Wi-Fi hotspot owners: make and sell MikroTik voucher cards, give every cashier and agent a login, and follow every sale and every router from your phone.",
+    problems: [
+      "Voucher sales are tracked on paper and money goes missing.",
+      "You cannot see what each cashier or agent has sold.",
+      "You need to be at the router to know who is online.",
+    ],
+    included: [
+      "Sell a voucher card in one tap, and print cards and receipts with your logo",
+      "Cashiers and agents with their own login, commission and credit limit",
+      "Sales reports by day, site, plan and seller, and who is online on each router",
+      "Customers can buy a card from their own phone and pay by mobile money",
+    ],
+    audience: "Hotspot owners and internet providers who sell Wi-Fi vouchers with MikroTik routers, in Juba and across East Africa.",
+    keywords: ["hotspot billing software", "MikroTik voucher software", "WiFi voucher system South Sudan"],
+    faqs: [],
+    note: {
+      title: "Built by Hotzonex and used in our own hotspots",
+      text: "We can also install and configure the MikroTik router for you, then connect it to Hotzonex Cloud.",
+    },
+    externalLink: { label: "Open Hotzonex Cloud", href: "https://www.hotzonex.net" },
+  },
 ];
 
 export const siteConfig = {
@@ -252,9 +282,11 @@ export const siteConfig = {
   description:
     "Hotzonex IT Solutions installs business internet, Starlink, MikroTik and Wi-Fi hotspot systems, networks and CCTV, and builds websites and software for organizations and homes in Juba, South Sudan.",
   url: "https://www.hotzonex.dev",
+  // Hotzonex Cloud, the company's own hotspot-management software (a separate site and app).
+  cloudUrl: "https://www.hotzonex.net",
   contact: {
     phone: "+211 924 904 216",
-    email: "omotmam2024@gmail.com",
+    email: "info@hotzonex.net",
     whatsapp: "+211 924 904 216",
     address: "Juba, South Sudan",
     hours: "Every day, 8:00 AM – 5:00 PM",

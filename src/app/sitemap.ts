@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { siteConfig } from "@/config/site";
+import { guides } from "@/lib/guides";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = [
@@ -10,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...(siteConfig.projects.length > 0 ? ["/projects"] : []),
     "/about",
     "/contact",
+    "/guides",
     "/faq",
     "/privacy",
     "/terms",
@@ -25,6 +27,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${siteConfig.url}/services/${service.slug}`,
       changeFrequency: "monthly" as const,
       priority: 0.8,
+    })),
+    ...guides.map((guide) => ({
+      url: `${siteConfig.url}/guides/${guide.slug}`,
+      changeFrequency: "monthly" as const,
+      priority: 0.7,
     })),
   ];
 }

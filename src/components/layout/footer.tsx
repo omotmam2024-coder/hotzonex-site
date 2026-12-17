@@ -7,6 +7,7 @@ const companyLinks = [
   { href: "/about", label: "About us" },
   { href: "/industries", label: "Industries" },
   ...(siteConfig.projects.length > 0 ? [{ href: "/projects", label: "Projects" }] : []),
+  { href: "/guides", label: "Guides" },
   { href: "/faq", label: "FAQ" },
   { href: "/contact", label: "Contact" },
   { href: "/privacy", label: "Privacy" },

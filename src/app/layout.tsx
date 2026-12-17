@@ -5,7 +5,6 @@ import { Archivo } from "next/font/google";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { LeadTracking } from "@/components/lead-tracking";
-import { WhatsAppButton } from "@/components/whatsapp-button";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
 
@@ -43,13 +42,21 @@ export const metadata: Metadata = {
     "CCTV installation Juba",
     "website development South Sudan",
   ],
-  alternates: { canonical: "/" },
+  // Google Search Console ownership of https://www.hotzonex.dev/ (the code is public by design).
+  verification: { google: "5zldfElnyTTP5dP7u2kvVuKQXwPRSrf-siaptB9RM1o" },
+  // "./" is the page's own address, so each page names itself (not the home page) as the main copy.
+  alternates: { canonical: "./" },
 };
 
-/** Tells search engines who runs the site, what it offers and where. */
+/**
+ * Tells search engines who runs the site, what it offers and where. The @id is the company's
+ * one name on the web: Hotzonex Cloud (hotzonex.net) names this same @id as its publisher, so
+ * Google sees one business behind both sites.
+ */
 const businessJsonLd = {
   "@context": "https://schema.org",
   "@type": "ProfessionalService",
+  "@id": `${siteConfig.url}/#organization`,
   name: siteConfig.name,
   alternateName: siteConfig.shortName,
   description: siteConfig.description,
@@ -74,6 +81,18 @@ const businessJsonLd = {
       itemOffered: { "@type": "Service", name: service.title, url: `${siteConfig.url}/services/${service.slug}` },
     })),
   },
+  // The company's own software product, described in full on its own site.
+  makesOffer: {
+    "@type": "Offer",
+    itemOffered: {
+      "@type": "SoftwareApplication",
+      "@id": `${siteConfig.cloudUrl}/#software`,
+      name: "Hotzonex Cloud",
+      url: `${siteConfig.cloudUrl}/`,
+      applicationCategory: "BusinessApplication",
+      operatingSystem: "Web, Android, iOS",
+    },
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -89,7 +108,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           <Header />
           <main className="flex-1">{children}</main>
           <Footer />
-          <WhatsAppButton />
           <LeadTracking />
           <Analytics />
         </div>

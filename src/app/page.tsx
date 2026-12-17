@@ -59,7 +59,7 @@ export default function HomePage() {
 
       {/* What we install, at a glance: the capability strip under the hero. */}
       <section aria-label="Our services" className="border-b border-border">
-        <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-4 px-4 py-8 sm:grid-cols-3 sm:px-6 lg:px-8">
+        <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-4 px-4 py-8 sm:grid-cols-4 sm:px-6 lg:px-8">
           {siteConfig.services.map((service) => {
             const Icon = serviceIcons[service.icon];
             return (
@@ -86,7 +86,7 @@ export default function HomePage() {
             title="One IT partner for your whole site"
             intro="From the internet connection to the network in every room, we plan, install and support the technology your team depends on."
           />
-          <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {siteConfig.services.map((service) => (
               <li key={service.slug}>
                 <ServiceCard service={service} />

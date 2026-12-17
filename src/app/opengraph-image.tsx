@@ -12,8 +12,8 @@ export const contentType = "image/png";
 /** The preview card shown when a Hotzonex link is shared on WhatsApp, Facebook or LinkedIn. */
 export default async function OpengraphImage() {
   // Rendered at build time, so the mark is read from disk and inlined as a data URI.
-  const mark = await readFile(join(process.cwd(), "public/brand/hotzonex-mark.svg"));
-  const markSrc = `data:image/svg+xml;base64,${mark.toString("base64")}`;
+  const mark = await readFile(join(process.cwd(), "public/brand/hotzonex-mark-512.png"));
+  const markSrc = `data:image/png;base64,${mark.toString("base64")}`;
 
   const services = ["Business internet", "Starlink", "Networks & MikroTik", "CCTV", "IT support", "Websites"];
 
@@ -32,7 +32,9 @@ export default async function OpengraphImage() {
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 22 }}>
-          <img src={markSrc} alt="" width={88} height={88} />
+          <div style={{ display: "flex", padding: 8, borderRadius: 20, background: "#ffffff" }}>
+            <img src={markSrc} alt="" width={84} height={84} />
+          </div>
           <div style={{ display: "flex", flexDirection: "column" }}>
             <span style={{ fontSize: 46, fontWeight: 800, letterSpacing: -1 }}>HOTZONEX</span>
             <span style={{ fontSize: 20, fontWeight: 700, letterSpacing: 7, color: "#d6f24b" }}>IT SOLUTIONS</span>

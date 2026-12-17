@@ -73,6 +73,11 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
               <Button variant="secondary" size="lg" asChild>
                 <a href="#quote">Request a quote</a>
               </Button>
+              {service.externalLink && (
+                <Button variant="inverse" size="lg" asChild className="border-deep-foreground/40 text-deep-foreground">
+                  <a href={service.externalLink.href}>{service.externalLink.label}</a>
+                </Button>
+              )}
             </div>
           </div>
           <Image

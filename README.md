@@ -69,10 +69,11 @@ To add a photo, save it in `src/assets/projects/`, import it in `src/lib/photos.
 
 ### Logo
 
-The logo is the H mark in `public/brand/hotzonex-mark.svg` with the name beside it (`src/components/brand/logo.tsx`).
-`npm run brand` renders the mark to the browser and home-screen icons (`src/app/icon.png`, `apple-icon.png`,
-`favicon.ico`) and to `public/brand/hotzonex-mark-512.png` for search engines. The original round "HOTZONEX WIFI"
-badge stays in `img/logo.png` for print use; the site no longer shows it.
+The logo is the HX mark that Hotzonex Cloud also uses, shown beside the name "Hotzonex IT Solutions"
+(`src/components/brand/logo.tsx`). The original artwork is `img/logo.png`; `npm run brand` crops it and writes
+`public/brand/hotzonex-mark.png` (header and footer), `public/brand/hotzonex-mark-512.png` (share card and search
+engines) and the browser and home-screen icons in `src/app/`. The old round "HOTZONEX WIFI" badge is kept in
+`img/logo-wifi-badge.png` for print use only.
 
 `doc/Hotzonex_policy.pdf` (the Wi-Fi Customer Service Guide) is kept for staff. The site no longer reads it: the
 voucher rules in `/terms` and the network privacy notes in `/privacy` are summarised from it by hand.
