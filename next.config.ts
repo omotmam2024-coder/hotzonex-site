@@ -37,8 +37,14 @@ const nextConfig: NextConfig = {
         destination: "https://www.hotzonex.dev/:path*",
         permanent: true,
       },
-      // "Jebel Iraq" was listed separately from the Head Office it duplicated.
-      { source: "/locations/jebel-iraq", destination: "/locations/head-office", permanent: true },
+      // Voucher prices and office pages were retired when the site became the
+      // Hotzonex IT Solutions company site; their visitors are sent to the contact page.
+      { source: "/pricing", destination: "/contact", permanent: true },
+      { source: "/locations/:path*", destination: "/contact", permanent: true },
+      // Services renamed or merged in the same change.
+      { source: "/services/wifi-hotspot-vouchers", destination: "/services/mikrotik-configuration-hotspot", permanent: true },
+      { source: "/services/home-office-internet", destination: "/services/business-home-internet", permanent: true },
+      { source: "/services/network-setup-it-support", destination: "/services/network-installation-cabling", permanent: true },
       // The blog and site search were retired; send old links somewhere useful.
       { source: "/blog/:path*", destination: "/", permanent: true },
       { source: "/search", destination: "/", permanent: true },

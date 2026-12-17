@@ -1,89 +1,89 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import { CheckCircle2 } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
-import { officeAlt, officeImages } from "@/lib/office-images";
+import { ProcessSteps, QuoteSection, SectionHeading } from "@/components/sections";
+import { siteConfig } from "@/config/site";
+import { siteImage } from "@/lib/images";
 
 export const metadata: Metadata = {
-  title: "About",
-  description: "Learn about Hotzonex, its mission, values, and what makes the company different in Juba, South Sudan.",
+  title: "About us",
+  description:
+    "Hotzonex IT Solutions is a Juba-based IT company providing internet, networking, security, computer and software services to organizations and homes across South Sudan.",
+  alternates: { canonical: "/about" },
 };
 
-const values = [
-  {
-    title: "Practical service",
-    text: "We focus on what customers need right now: reliable internet, dependable support, and useful digital solutions.",
-  },
-  {
-    title: "Local understanding",
-    text: "Hotzonex operates with a clear understanding of how people and businesses in Juba use internet services day to day.",
-  },
-  {
-    title: "Honest communication",
-    text: "We keep pricing, support needs, and next steps straightforward so customers know exactly what to expect.",
-  },
-  {
-    title: "Build for the long term",
-    text: "Whether it is a hotspot voucher, a dedicated connection, or business software, we aim to support sustainable growth.",
-  },
-];
+const sign = siteImage("sign");
+const equipment = siteImage("equipment");
 
 export default function AboutPage() {
   return (
-    <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
-      <section className="grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
+    <>
+      <section className="mx-auto grid max-w-6xl gap-12 px-4 py-14 sm:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:items-center lg:px-8 lg:py-20">
         <div>
-          <h1 className="text-4xl font-extrabold text-foreground sm:text-5xl">A local technology company helping people stay connected.</h1>
-          <p className="mt-5 max-w-2xl text-lg text-muted-foreground">
-            Hotzonex is based in Juba, South Sudan, and provides internet access, technical support, and digital services for households, businesses, and public hotspot users.
-          </p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Button asChild size="lg">
-              <Link href="/contact">Contact us</Link>
-            </Button>
-            <Button variant="outline" size="lg" asChild>
-              <Link href="/services">Explore services</Link>
-            </Button>
+          <p className="eyebrow">About us</p>
+          <h1 className="mt-2 text-4xl font-black sm:text-5xl">Your local IT partner in Juba</h1>
+          <div className="mt-6 max-w-xl space-y-4 text-lg leading-8">
+            <p>
+              {siteConfig.name} is a technology company based in Juba, South Sudan. We started by bringing affordable public
+              Wi-Fi to the city, and grew into a full IT company serving offices, NGOs, institutions and homes.
+            </p>
+            <p>
+              Today our team installs internet and Starlink, builds networks and Wi-Fi hotspot systems, fits CCTV, supplies
+              and repairs computers, and develops websites and software, all from one office, with one point of contact.
+            </p>
           </div>
         </div>
+        <Image
+          src={sign.src}
+          alt={sign.alt}
+          placeholder="blur"
+          preload
+          sizes="(max-width: 1024px) 100vw, 460px"
+          className="aspect-[4/3] w-full rounded-2xl object-cover"
+        />
+      </section>
 
-        <div className="space-y-5">
-          <div className="overflow-hidden rounded-2xl">
-            <Image
-              src={officeImages.sign}
-              alt={officeAlt.sign}
-              placeholder="blur"
-              sizes="(max-width: 1024px) 100vw, 45vw"
-              loading="eager"
-              className="h-[360px] w-full object-cover"
+      <section className="bg-muted/60" aria-labelledby="values-heading">
+        <div className="mx-auto grid max-w-6xl gap-12 px-4 py-16 sm:px-6 lg:grid-cols-2 lg:items-center lg:px-8 lg:py-20">
+          <div>
+            <SectionHeading
+              id="values-heading"
+              eyebrow="What we stand for"
+              align="left"
+              title="Practical technology, installed properly and supported locally"
+              intro="Our mission is to give organizations and families in South Sudan dependable connectivity and IT, delivered by people they can reach."
             />
-          </div>
-
-          <div className="rounded-2xl border border-border bg-card p-8">
-            <h2 className="text-2xl font-extrabold text-foreground">What makes Hotzonex different</h2>
-            <ul className="mt-6 space-y-4 text-sm leading-6 text-muted-foreground">
-              <li>• We serve both walk-up internet customers and business clients.</li>
-              <li>• We combine connectivity support with software and website development expertise.</li>
-              <li>• We focus on practical service, clear communication, and local responsiveness.</li>
+            <ul className="mt-8 space-y-6">
+              {siteConfig.reasons.map((reason) => (
+                <li key={reason.title} className="flex gap-4">
+                  <CheckCircle2 className="mt-0.5 h-6 w-6 shrink-0 text-primary" aria-hidden />
+                  <div>
+                    <h3 className="text-lg font-extrabold">{reason.title}</h3>
+                    <p className="mt-1 text-base leading-7">{reason.text}</p>
+                  </div>
+                </li>
+              ))}
             </ul>
           </div>
+          <Image
+            src={equipment.src}
+            alt={equipment.alt}
+            placeholder="blur"
+            sizes="(max-width: 1024px) 100vw, 540px"
+            className="aspect-[4/3] w-full rounded-2xl object-cover"
+          />
         </div>
       </section>
 
-      <section className="mt-20">
-        <div className="mb-8 max-w-2xl">
-          <h2 className="text-3xl font-extrabold text-foreground">Our mission is simple: make internet and digital support accessible and useful.</h2>
-        </div>
-        <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-4">
-          {values.map((value) => (
-            <article key={value.title} className="rounded-2xl border border-border bg-card p-6">
-              <h3 className="text-xl font-bold text-foreground">{value.title}</h3>
-              <p className="mt-3 text-sm leading-6 text-muted-foreground">{value.text}</p>
-            </article>
-          ))}
+      <section aria-labelledby="process-heading">
+        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
+          <SectionHeading id="process-heading" eyebrow="How we work" title="A clear process from first call to handover" />
+          <ProcessSteps />
         </div>
       </section>
-    </div>
+
+      <QuoteSection />
+    </>
   );
 }

@@ -3,7 +3,8 @@
 import { ChevronDown, Search } from "lucide-react";
 import { useMemo, useState } from "react";
 
-import type { Faq } from "@/lib/guide";
+
+export type Faq = { category: string; question: string; answer: string };
 
 export function FaqClient({ faqs }: { faqs: Faq[] }) {
   const [query, setQuery] = useState("");

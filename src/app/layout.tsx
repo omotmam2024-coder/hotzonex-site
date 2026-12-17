@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { Analytics } from "@vercel/analytics/next";
 import { Archivo } from "next/font/google";
 
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { LeadTracking } from "@/components/lead-tracking";
 import { WhatsAppButton } from "@/components/whatsapp-button";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
@@ -18,7 +20,7 @@ const displayFont = Archivo({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: siteConfig.name,
+    default: `${siteConfig.name}: ${siteConfig.tagline}`,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
@@ -33,24 +35,45 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
   keywords: [
     "Hotzonex",
-    "Juba South Sudan",
-    "WiFi hotspot",
-    "home internet",
-    "IT support",
-    "web development",
+    "IT company Juba",
+    "IT solutions South Sudan",
+    "Starlink installation Juba",
+    "MikroTik South Sudan",
+    "network installation Juba",
+    "CCTV installation Juba",
+    "website development South Sudan",
   ],
+  alternates: { canonical: "/" },
 };
 
-/** Tells search engines who runs the site and which image is the company logo. */
-const organizationJsonLd = {
+/** Tells search engines who runs the site, what it offers and where. */
+const businessJsonLd = {
   "@context": "https://schema.org",
-  "@type": "Organization",
+  "@type": "ProfessionalService",
   name: siteConfig.name,
+  alternateName: siteConfig.shortName,
+  description: siteConfig.description,
   url: siteConfig.url,
-  logo: `${siteConfig.url}/brand/hotzonex-logo-512.png`,
+  logo: `${siteConfig.url}/brand/hotzonex-mark-512.png`,
+  image: `${siteConfig.url}/opengraph-image`,
   email: siteConfig.contact.email,
   telephone: siteConfig.contact.phone,
   address: { "@type": "PostalAddress", addressLocality: "Juba", addressCountry: "SS" },
+  areaServed: { "@type": "Country", name: "South Sudan" },
+  openingHoursSpecification: {
+    "@type": "OpeningHoursSpecification",
+    dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+    opens: "08:00",
+    closes: "22:00",
+  },
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "IT services",
+    itemListElement: siteConfig.services.map((service) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name: service.title, url: `${siteConfig.url}/services/${service.slug}` },
+    })),
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -60,13 +83,15 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <script
           type="application/ld+json"
           // "<" is escaped so the payload can never close the script tag early.
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd).replace(/</g, "\\u003c") }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(businessJsonLd).replace(/</g, "\\u003c") }}
         />
         <div className="flex min-h-screen flex-col">
           <Header />
           <main className="flex-1">{children}</main>
           <Footer />
           <WhatsAppButton />
+          <LeadTracking />
+          <Analytics />
         </div>
       </body>
     </html>

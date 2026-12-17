@@ -1,7 +1,8 @@
-# Hotzonex website
+# Hotzonex IT Solutions website
 
-Marketing site for **Hotzonex** — Wi-Fi hotspot vouchers, home and office internet,
-Starlink and MikroTik setup, IT support, and website/software development in Juba, South Sudan.
+Company site for **Hotzonex IT Solutions**: business and home internet, Starlink installation, network
+installation and cabling, MikroTik and Wi-Fi hotspot systems, CCTV, computer sales and repair, IT support, and
+website and software development in Juba, South Sudan. Every page leads visitors to **Request a quote**.
 
 Live at <https://www.hotzonex.dev>. Built with Next.js 16 (App Router), React 19, TypeScript and Tailwind CSS 4.
 
@@ -12,66 +13,73 @@ npm install
 npm run dev        # http://localhost:3000
 ```
 
-No environment variables are needed. The site has no database, forms or accounts; customers reach Hotzonex
-by WhatsApp, phone and email.
+### Environment variables
+
+The quote form emails each request through [Resend](https://resend.com). Without these it still works, but offers
+the visitor a pre-filled WhatsApp message instead of sending email.
+
+| Variable           | Purpose                                                                          |
+| ------------------ | -------------------------------------------------------------------------------- |
+| `RESEND_API_KEY`   | Resend API key (set by the Resend integration on Vercel)                          |
+| `QUOTE_TO_EMAIL`   | Inbox that receives quote requests. Defaults to `siteConfig.contact.email`        |
+| `QUOTE_FROM_EMAIL` | Sender, e.g. `Hotzonex website <quotes@hotzonex.dev>` once the domain is verified in Resend. Defaults to Resend's test sender, which can only deliver to the Resend account's own email |
 
 | Script              | What it does                                                        |
 | ------------------- | ------------------------------------------------------------------- |
 | `npm run dev`       | Development server                                                  |
-| `npm run build`     | Rebuilds the knowledge base from the policy PDF, then `next build`  |
+| `npm run build`     | Production build                                                    |
 | `npm start`         | Serves the production build                                         |
-| `npm run knowledge` | Rebuilds only the knowledge base (`src/generated/policy-knowledge.json`) |
-| `npm run brand`     | Regenerates the logo files and office photo crops from `img/`       |
+| `npm run brand`     | Regenerates the icons from the logo mark, and the office photo crops |
 | `npm run lint`      | ESLint                                                              |
 | `npm run typecheck` | TypeScript                                                          |
 
-## The Customer Service Guide is the source of truth
+## Editing content
 
-`doc/Hotzonex_policy.pdf` (the Hotzonex Wi-Fi Customer Service Guide) drives everything customers rely on
-for accuracy:
+Almost everything is in `src/config/site.ts`:
 
-- **Pricing** shows each office's voucher price list and the guide's notes on pricing.
-- **FAQ** shows the guide's questions and answers, followed by the service FAQs in `src/config/site.ts`.
-- **Terms of Use** shows the guide's numbered service policies; **Privacy** shows its privacy statement.
+| Content | Key |
+| --- | --- |
+| Contact details and hours | `contact` |
+| Services (title, summary, problems, what is included, FAQs, search keywords, picture) | `services` |
+| Industries and their related services | `industries` |
+| **Projects / case studies** | `projects` (see below) |
+| Process steps, "why Hotzonex" reasons, general FAQs, quote-form regions | `process`, `reasons`, `faqs`, `regions` |
 
-`scripts/build-knowledge.mjs` splits the PDF into sections (FAQ answers, policy sections, price lists, callouts)
-using its typography, and writes `src/generated/policy-knowledge.json`. Pages read that file
-through `src/lib/guide.ts`; nothing parses the PDF at request time. The guide's cross-references such as "in Section 02" are reworded
-to point at the matching site page (`SECTION_PAGES` in the script).
+### Adding projects
 
-### Updating the guide
+The Projects page, its menu link and the home-page "Recent work" section stay hidden until `projects` has an
+entry. Add real, completed jobs only, with the client's permission:
 
-1. Replace `doc/Hotzonex_policy.pdf` with the new version, keeping the same file name.
-2. Run `npm run knowledge`. It prints a summary such as
-   `Knowledge base: 53 chunks (13 info, 9 prices, 8 policy, 23 faq)`. Check the counts look right for the new
-   version.
-3. Check `/pricing`, `/faq` and `/terms` with `npm run dev`, and check the answers read correctly.
-4. Commit the PDF **and** `src/generated/policy-knowledge.json`, then push.
+```ts
+projects: [
+  {
+    client: "Example Lodge",
+    sector: "Hospitality",
+    service: "starlink-installation-activation",
+    location: "Juba",
+    year: "2026",
+    challenge: "Guests had no usable Wi-Fi in the outer rooms.",
+    result: "Starlink with MikroTik hotspot vouchers covering all 24 rooms.",
+  },
+],
+```
 
-The extractor expects the current layout: bold section headings, `Q` before each question, numbered policies and
-tables with an all-caps header row. If a redesign breaks that, the build fails with a message rather than
-shipping empty price lists or FAQs.
-
-The office list in `src/config/site.ts` (names, hours, Wi-Fi networks, starting prices) is copied from the guide
-by hand, so update it too if offices, hours or networks change.
-
-## Editing other content
-
-| Content                                   | File                    |
-| ----------------------------------------- | ----------------------- |
-| Contact details, offices, services, quote types, service FAQs | `src/config/site.ts` |
+To add a photo, save it in `src/assets/projects/`, import it in `src/lib/photos.ts` (with alt text), and set
+`image` to its name.
 
 ### Logo
 
-`img/logo.png` is the original artwork (1024px, 1.8 MB). `npm run brand` crops it to the badge and writes the
-small copies the site actually loads: `public/brand/hotzonex-logo.png` (header, footer, 404 page),
-`public/brand/hotzonex-logo-512.png` (social preview card and search engines), and the browser and home-screen
-icons `src/app/icon.png`, `src/app/apple-icon.png` and `src/app/favicon.ico`. To change the logo, replace
-`img/logo.png` (a transparent background works best), run `npm run brand`, and commit the results.
+The logo is the H mark in `public/brand/hotzonex-mark.svg` with the name beside it (`src/components/brand/logo.tsx`).
+`npm run brand` renders the mark to the browser and home-screen icons (`src/app/icon.png`, `apple-icon.png`,
+`favicon.ico`) and to `public/brand/hotzonex-mark-512.png` for search engines. The original round "HOTZONEX WIFI"
+badge stays in `img/logo.png` for print use; the site no longer shows it.
+
+`doc/Hotzonex_policy.pdf` (the Wi-Fi Customer Service Guide) is kept for staff. The site no longer reads it: the
+voucher rules in `/terms` and the network privacy notes in `/privacy` are summarised from it by hand.
 
 ### Photos
 
-Every page photo is a crop of the office photo `img/office.png`. `npm run brand` writes the crops to
+Pictures of the office are crops of `img/office.png`; the other illustrations are in `src/lib/photos.ts`, and `src/lib/images.ts` lets config entries name either kind. `npm run brand` writes the crops to
 `src/assets/office/` (the crop boxes are listed at the top of `scripts/build-brand-assets.mjs`), and
 `src/lib/office-images.ts` pairs each with its alt text. Pages pick a crop by name, e.g. `image: "equipment"` for a
 service in `src/config/site.ts`. Next.js serves them resized per screen as WebP or AVIF.
@@ -83,8 +91,11 @@ The site's address is `siteConfig.url` in `src/config/site.ts` (used by the site
 search-engine data). `hotzonex.dev` redirects to `https://www.hotzonex.dev` (set in the Vercel project's Domains
 settings), and the old `hotzonex-site.vercel.app` redirects there too. Keep the two in agreement: a `www` → apex rule
 in `next.config.ts` would loop with Vercel's apex → `www` redirect and take the site down. The `vercel.app` redirect,
-the security headers and the redirects from retired URLs (`/locations/jebel-iraq`, `/blog`, `/search`) are
-set in `next.config.ts`;
+the security headers and the redirects from retired URLs (`/pricing`, `/locations/*`, the old service slugs,
+`/blog`, `/search`) are set in `next.config.ts`;
 `/sitemap.xml`, `/robots.txt` and the social preview image are generated from `src/app/`.
+
+Page visits and lead clicks are counted with Vercel Web Analytics (enable it in the Vercel project's Analytics
+tab). Custom events: `quote_submitted`, `whatsapp_click`, `call_click`.
 
 `supabase/schema.sql` is not used by the site today. It is kept as a starting point for a future admin area.

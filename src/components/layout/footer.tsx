@@ -1,65 +1,74 @@
-import Image from "next/image";
 import Link from "next/link";
 
-import { siteConfig } from "@/config/site";
+import { Logo } from "@/components/brand/logo";
+import { phoneHref, siteConfig, whatsappHref } from "@/config/site";
 
-const linkGroups = [
-  {
-    title: "Wi-Fi",
-    links: [
-      { href: "/pricing", label: "Voucher prices" },
-      { href: "/locations", label: "Offices and hours" },
-      { href: "/faq", label: "FAQ" },
-    ],
-  },
-  {
-    title: "Company",
-    links: [
-      { href: "/services", label: "Services" },
-      { href: "/about", label: "About" },
-      { href: "/contact", label: "Contact" },
-      { href: "/privacy", label: "Privacy" },
-      { href: "/terms", label: "Terms" },
-    ],
-  },
+const companyLinks = [
+  { href: "/about", label: "About us" },
+  { href: "/industries", label: "Industries" },
+  ...(siteConfig.projects.length > 0 ? [{ href: "/projects", label: "Projects" }] : []),
+  { href: "/faq", label: "FAQ" },
+  { href: "/contact", label: "Contact" },
+  { href: "/privacy", label: "Privacy" },
+  { href: "/terms", label: "Terms" },
 ];
 
 export function Footer() {
   return (
     <footer className="bg-deep text-deep-foreground">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr_1.2fr] lg:px-8">
+      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.3fr_1.2fr_0.8fr_1.1fr] lg:px-8">
         <div>
-          <Link href="/" prefetch={false} className="flex items-center gap-3">
-            <Image src="/brand/hotzonex-logo.png" alt="" width={56} height={56} className="h-14 w-14" />
-            <span className="font-display text-2xl font-black uppercase tracking-tight">{siteConfig.name}</span>
+          <Link href="/" prefetch={false} aria-label={`${siteConfig.name} home`}>
+            <Logo tone="light" />
           </Link>
-          <p className="mt-4 max-w-xs text-sm leading-6 text-deep-muted">
-            Prepaid Wi-Fi, home and office internet, and IT services in Juba, South Sudan.
-          </p>
+          <p className="mt-4 max-w-xs text-sm leading-6 text-deep-muted">{siteConfig.tagline}.</p>
+          <Link
+            href="/contact#quote"
+            prefetch={false}
+            className="mt-6 inline-flex h-10 items-center rounded-lg bg-accent px-4 text-sm font-bold text-accent-foreground hover:brightness-95"
+          >
+            Request a quote
+          </Link>
         </div>
 
-        {linkGroups.map((group) => (
-          <nav key={group.title} aria-label={group.title}>
-            {/* Explicit colour: the global heading style would otherwise paint it dark on this dark footer. */}
-            <h2 className="text-sm font-bold uppercase tracking-wide text-accent">{group.title}</h2>
-            <ul className="mt-4 space-y-3 text-sm">
-              {group.links.map((link) => (
-                <li key={link.href}>
-                  <Link href={link.href} prefetch={false} className="text-deep-muted hover:text-deep-foreground">
-                    {link.label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        ))}
+        <nav aria-label="Services">
+          {/* Explicit colour: the global heading style would otherwise paint it dark on this dark footer. */}
+          <h2 className="text-sm font-bold uppercase tracking-wide text-accent">Services</h2>
+          <ul className="mt-4 space-y-3 text-sm">
+            {siteConfig.services.map((service) => (
+              <li key={service.slug}>
+                <Link href={`/services/${service.slug}`} prefetch={false} className="text-deep-muted hover:text-deep-foreground">
+                  {service.title}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <nav aria-label="Company">
+          <h2 className="text-sm font-bold uppercase tracking-wide text-accent">Company</h2>
+          <ul className="mt-4 space-y-3 text-sm">
+            {companyLinks.map((link) => (
+              <li key={link.href}>
+                <Link href={link.href} prefetch={false} className="text-deep-muted hover:text-deep-foreground">
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
 
         <div>
           <h2 className="text-sm font-bold uppercase tracking-wide text-accent">Contact</h2>
           <ul className="mt-4 space-y-3 text-sm text-deep-muted">
             <li>
-              <a href={`tel:+${siteConfig.contact.phone.replace(/\D/g, "")}`} className="hover:text-deep-foreground">
+              <a href={phoneHref} className="hover:text-deep-foreground">
                 {siteConfig.contact.phone}
+              </a>
+            </li>
+            <li>
+              <a href={whatsappHref()} target="_blank" rel="noreferrer" className="hover:text-deep-foreground">
+                WhatsApp {siteConfig.contact.whatsapp}
               </a>
             </li>
             <li>
@@ -68,8 +77,14 @@ export function Footer() {
               </a>
             </li>
             <li>{siteConfig.contact.address}</li>
+            <li>{siteConfig.contact.hours}</li>
           </ul>
         </div>
+      </div>
+      <div className="border-t border-deep-foreground/10">
+        <p className="mx-auto max-w-6xl px-4 py-5 text-xs text-deep-muted sm:px-6 lg:px-8">
+          © {new Date().getFullYear()} {siteConfig.name}. Juba, South Sudan.
+        </p>
       </div>
     </footer>
   );

@@ -10,7 +10,7 @@ import people from "@/assets/photos/people.jpg";
 import router from "@/assets/photos/router.jpg";
 
 /**
- * Illustrative pictures for the home, services and pricing pages. They are generated
+ * Illustrative pictures for the home and services pages. They are generated
  * images, not photographs of Hotzonex premises, staff or customers; pictures of
  * the real office live in src/lib/office-images.ts. Each is used for one subject
  * only, so no two pages show the same picture.

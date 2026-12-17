@@ -1,53 +1,50 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
 
-import { FaqClient } from "@/components/faq-client";
-import { Button } from "@/components/ui/button";
+import { FaqClient, type Faq } from "@/components/faq-client";
+import { QuoteSection } from "@/components/sections";
 import { siteConfig } from "@/config/site";
-import { guideFaqs } from "@/lib/guide";
-import { officeAlt, officeImages } from "@/lib/office-images";
 
 export const metadata: Metadata = {
-  title: "FAQ",
+  title: "Frequently asked questions",
   description:
-    "Answers to common Hotzonex questions about Wi-Fi voucher prices, networks, opening hours, refunds, home and office internet, and development services.",
+    "Answers about quotes, installation, Starlink, MikroTik, support and payment from Hotzonex IT Solutions in Juba, South Sudan.",
+  alternates: { canonical: "/faq" },
 };
 
-// The guide's Wi-Fi answers first, then the services it does not cover.
-const faqs = [...guideFaqs, ...siteConfig.faqs];
+// General questions first, then the questions each service page answers.
+const faqs: Faq[] = [
+  ...siteConfig.faqs,
+  ...siteConfig.services.flatMap((service) => service.faqs.map((faq) => ({ ...faq, category: service.shortTitle }))),
+];
 
 export default function FaqPage() {
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: { "@type": "Answer", text: faq.answer },
+    })),
+  };
+
   return (
-    <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
-      <section className="grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
-        <div className="max-w-3xl">
-          <h1 className="text-4xl font-extrabold text-foreground sm:text-5xl">Questions about Hotzonex services and support.</h1>
-          <p className="mt-4 max-w-xl text-base leading-7 text-muted-foreground">
-            Quick answers about voucher prices, which network to join, opening hours, refunds and our other services.
-          </p>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c") }}
+      />
+      <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
+        <p className="eyebrow">FAQ</p>
+        <h1 className="mt-2 text-4xl font-black sm:text-5xl">Frequently asked questions</h1>
+        <p className="mt-5 max-w-2xl text-lg leading-8">
+          Common questions about quotes, installation and support. Cannot find your answer? Send us a message.
+        </p>
+        <div className="mt-10">
+          <FaqClient faqs={faqs} />
         </div>
-
-        <div className="relative overflow-hidden rounded-2xl">
-          <Image
-            src={officeImages.workstations}
-            alt={officeAlt.workstations}
-            placeholder="blur"
-            sizes="(max-width: 1024px) 100vw, 45vw"
-            loading="eager"
-            className="h-[280px] w-full object-cover"
-          />
-          <div className="absolute bottom-5 left-5">
-            <Button asChild size="lg">
-              <Link href="/contact">Contact us</Link>
-            </Button>
-          </div>
-        </div>
-      </section>
-
-      <section className="mt-12">
-        <FaqClient faqs={faqs} />
-      </section>
-    </div>
+      </div>
+      <QuoteSection />
+    </>
   );
 }

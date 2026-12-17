@@ -1,8 +1,7 @@
 @import "tailwindcss";
 
-/* Electric royal blue with a lime highlight, after an ISP landing-page mockup.
-   Blue carries the big sections, lime marks the thing to press, and a dark indigo
-   is used for text on lime and for the footer. */
+/* Hotzonex IT Solutions: royal blue for the brand and links, deep indigo for the
+   hero and footer, and lime reserved for the main action on dark backgrounds. */
 :root {
   --background: #ffffff;
   --foreground: #10153f;
@@ -120,36 +119,8 @@ body {
     font-stretch: 112%;
   }
 
-  /* The mockup's poster type: extra wide, black weight, all capitals. */
-  .font-poster {
-    font-family: var(--font-display), var(--font-sans), Arial, sans-serif;
-    font-stretch: 125%;
-    font-weight: 900;
-    text-transform: uppercase;
-    letter-spacing: -0.02em;
-    line-height: 0.92;
-  }
-
   /* Small label above a section heading ("What we do"). */
   .eyebrow {
     @apply text-sm font-semibold text-primary;
-  }
-
-  /* Hollow numerals for the big figure in the stats band. */
-  .text-hollow {
-    color: transparent;
-    -webkit-text-stroke: 2px var(--accent);
-  }
-
-  /* The voucher: a ticket with a half-circle bitten out of each side where the
-     stub tears off. --notch-y is the distance from the top to the tear line. */
-  .ticket {
-    --notch: 12px;
-    -webkit-mask:
-      radial-gradient(circle var(--notch) at 0 var(--notch-y), #0000 98%, #000) left / 51% 100% no-repeat,
-      radial-gradient(circle var(--notch) at 100% var(--notch-y), #0000 98%, #000) right / 51% 100% no-repeat;
-    mask:
-      radial-gradient(circle var(--notch) at 0 var(--notch-y), #0000 98%, #000) left / 51% 100% no-repeat,
-      radial-gradient(circle var(--notch) at 100% var(--notch-y), #0000 98%, #000) right / 51% 100% no-repeat;
   }
 }

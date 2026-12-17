@@ -1,114 +1,62 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import { MessageCircle, Phone } from "lucide-react";
+import { Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
-import { siteConfig } from "@/config/site";
-import { officeAlt, officeImages } from "@/lib/office-images";
+import { QuoteForm } from "@/components/quote-form";
+import { phoneHref, siteConfig, whatsappHref } from "@/config/site";
 
 export const metadata: Metadata = {
-  title: "Contact",
-  description: "Contact Hotzonex for hotspot vouchers, internet installation, IT support, or website and software development services.",
+  title: "Request a quote",
+  description:
+    "Request a quote from Hotzonex IT Solutions for internet, Starlink, networking, MikroTik hotspots, CCTV, computers, IT support or a website in South Sudan.",
+  alternates: { canonical: "/contact" },
 };
 
+const channels = [
+  { icon: MessageCircle, label: "WhatsApp", value: siteConfig.contact.whatsapp, href: whatsappHref(), external: true },
+  { icon: Phone, label: "Phone", value: siteConfig.contact.phone, href: phoneHref },
+  { icon: Mail, label: "Email", value: siteConfig.contact.email, href: `mailto:${siteConfig.contact.email}` },
+  { icon: MapPin, label: "Office", value: siteConfig.contact.address },
+  { icon: Clock, label: "Hours", value: siteConfig.contact.hours },
+];
+
 export default function ContactPage() {
-  const whatsappNumber = siteConfig.contact.whatsapp.replace(/\D/g, "");
-  const phoneNumber = siteConfig.contact.phone.replace(/\D/g, "");
-
   return (
-    <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
-      <section className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
-        <div>
-          <h1 className="text-4xl font-extrabold text-foreground sm:text-5xl">Tell Hotzonex what you need.</h1>
+    <div className="mx-auto grid max-w-6xl gap-12 px-4 py-14 sm:px-6 lg:grid-cols-[0.75fr_1.25fr] lg:px-8 lg:py-20">
+      <div>
+        <p className="eyebrow">Contact</p>
+        <h1 className="mt-2 text-4xl font-black sm:text-5xl">Request a quote</h1>
+        <p className="mt-5 text-lg leading-8">
+          Tell us what you need and where. Our team will contact you to discuss the site and send a written quote.
+        </p>
 
-          <div className="mt-8 overflow-hidden rounded-2xl">
-            <Image
-              src={officeImages.desk}
-              alt={officeAlt.desk}
-              placeholder="blur"
-              sizes="(max-width: 1024px) 100vw, 40vw"
-              loading="eager"
-              className="h-56 w-full object-cover"
-            />
-            <div className="p-5">
-              <div className="rounded-2xl border border-border bg-primary/5 p-4">
-                <p className="mt-2 text-lg font-bold text-foreground">We’re ready to help with vouchers, internet, Starlink, and technical support.</p>
+        <ul className="mt-10 space-y-5">
+          {channels.map((channel) => (
+            <li key={channel.label} className="flex items-start gap-4">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
+                <channel.icon className="h-5 w-5" aria-hidden />
+              </span>
+              <div>
+                <p className="text-sm font-semibold text-foreground">{channel.label}</p>
+                {channel.href ? (
+                  <a
+                    href={channel.href}
+                    {...(channel.external ? { target: "_blank", rel: "noreferrer" } : {})}
+                    className="break-all text-base text-primary underline-offset-4 hover:underline"
+                  >
+                    {channel.value}
+                  </a>
+                ) : (
+                  <p className="text-base">{channel.value}</p>
+                )}
               </div>
-            </div>
-          </div>
+            </li>
+          ))}
+        </ul>
+      </div>
 
-          <div className="mt-8 grid gap-4 sm:grid-cols-2">
-            <div className="rounded-2xl border border-border bg-card p-4">
-              <p className="font-semibold text-foreground">Phone</p>
-              <p className="mt-1 text-muted-foreground">{siteConfig.contact.phone}</p>
-            </div>
-            <div className="rounded-2xl border border-border bg-card p-4">
-              <p className="font-semibold text-foreground">Email</p>
-              <p className="mt-1 text-muted-foreground">{siteConfig.contact.email}</p>
-            </div>
-            <div className="rounded-2xl border border-border bg-card p-4">
-              <p className="font-semibold text-foreground">WhatsApp</p>
-              <p className="mt-1 text-muted-foreground">{siteConfig.contact.whatsapp}</p>
-            </div>
-            <div className="rounded-2xl border border-border bg-card p-4">
-              <p className="font-semibold text-foreground">Address</p>
-              <p className="mt-1 text-muted-foreground">{siteConfig.contact.address}</p>
-            </div>
-            <div className="rounded-2xl border border-border bg-card p-4 sm:col-span-2">
-              <p className="font-semibold text-foreground">Hours</p>
-              <p className="mt-1 text-muted-foreground">{siteConfig.contact.hours}</p>
-            </div>
-          </div>
-        </div>
-
-        <div className="rounded-2xl border border-border bg-card p-6 sm:p-8">
-          <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-[#25D366]/10 text-[#25D366]">
-            <MessageCircle className="h-6 w-6" />
-          </span>
-
-          <h2 className="mt-5 text-3xl font-extrabold text-foreground">Message us on WhatsApp</h2>
-          <p className="mt-3 text-base leading-7 text-muted-foreground">
-            WhatsApp is the fastest way to reach the Hotzonex team. Send us your question and we will reply during
-            working hours — {siteConfig.contact.hours.toLowerCase()}.
-          </p>
-
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-            <Button size="lg" asChild className="bg-[#25D366] text-deep hover:bg-[#1fb65d]">
-              <a href={`https://wa.me/${whatsappNumber}`} target="_blank" rel="noreferrer">
-                <MessageCircle className="h-5 w-5" />
-                Chat on WhatsApp
-              </a>
-            </Button>
-
-            <Button size="lg" variant="outline" asChild>
-              <a href={`tel:+${phoneNumber}`}>
-                <Phone className="h-5 w-5" />
-                Call {siteConfig.contact.phone}
-              </a>
-            </Button>
-          </div>
-
-          <div className="mt-8 border-t border-border pt-6">
-            <p className="text-sm font-semibold text-foreground">Prefer email?</p>
-            <p className="mt-1 text-sm leading-6 text-muted-foreground">
-              Write to{" "}
-              <a href={`mailto:${siteConfig.contact.email}`} className="font-medium text-primary underline underline-offset-4">
-                {siteConfig.contact.email}
-              </a>{" "}
-              and include your location and the service you need, so we can respond with the right details.
-            </p>
-          </div>
-
-          <div className="mt-6 rounded-2xl border border-border bg-muted/30 p-4">
-            <p className="text-sm font-semibold text-foreground">Helpful details to include</p>
-            <ul className="mt-3 space-y-2 text-sm leading-6 text-muted-foreground">
-              <li>• The service you need — vouchers, internet, Starlink, IT support, or web development.</li>
-              <li>• Your area in Juba, so we can match you to the nearest office.</li>
-              <li>• Whether the request is for a home, shop, or business.</li>
-            </ul>
-          </div>
-        </div>
-      </section>
+      <div id="quote" className="scroll-mt-32">
+        <QuoteForm />
+      </div>
     </div>
   );
 }

@@ -4,23 +4,18 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
 import { siteConfig } from "@/config/site";
-import { lowestVoucherPrice } from "@/lib/guide";
 
-export const alt = "Hotzonex Wi-Fi — internet access and support in Juba, South Sudan";
+export const alt = `${siteConfig.name}: ${siteConfig.tagline}`;
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-/** The preview card shown when a Hotzonex link is shared on WhatsApp, Facebook or X. */
+/** The preview card shown when a Hotzonex link is shared on WhatsApp, Facebook or LinkedIn. */
 export default async function OpengraphImage() {
-  // Rendered at build time, so the logo is read from disk and inlined as a data URI.
-  const logo = await readFile(join(process.cwd(), "public/brand/hotzonex-logo-512.png"));
-  const logoSrc = `data:image/png;base64,${logo.toString("base64")}`;
+  // Rendered at build time, so the mark is read from disk and inlined as a data URI.
+  const mark = await readFile(join(process.cwd(), "public/brand/hotzonex-mark.svg"));
+  const markSrc = `data:image/svg+xml;base64,${mark.toString("base64")}`;
 
-  const facts = [
-    `${siteConfig.locations.length} offices in Juba`,
-    lowestVoucherPrice ? `Vouchers from ${lowestVoucherPrice}` : "Prepaid Wi-Fi vouchers",
-    "Wi-Fi 24/7 at Gorom",
-  ];
+  const services = ["Business internet", "Starlink", "Networks & MikroTik", "CCTV", "Computers", "Websites"];
 
   return new ImageResponse(
     (
@@ -31,41 +26,42 @@ export default async function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          padding: "72px 80px",
-          background: "linear-gradient(135deg, #0a2558 0%, #1450b4 100%)",
+          padding: "68px 80px",
+          background: "#161c5c",
           color: "#ffffff",
         }}
       >
-        {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse renders plain <img>, not next/image */}
-        <img src={logoSrc} alt="" width={330} height={330} style={{ position: "absolute", right: 64, top: 150 }} />
-        <div style={{ display: "flex", alignItems: "center", fontSize: 44, fontWeight: 800, letterSpacing: -1 }}>
-          <span>HOTZONEX</span>
-          <span style={{ marginLeft: 14, color: "#f5a01e" }}>Wi-Fi</span>
+        <div style={{ display: "flex", alignItems: "center", gap: 22 }}>
+          <img src={markSrc} alt="" width={88} height={88} />
+          <div style={{ display: "flex", flexDirection: "column" }}>
+            <span style={{ fontSize: 46, fontWeight: 800, letterSpacing: -1 }}>HOTZONEX</span>
+            <span style={{ fontSize: 20, fontWeight: 700, letterSpacing: 7, color: "#d6f24b" }}>IT SOLUTIONS</span>
+          </div>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 62, fontWeight: 800, lineHeight: 1.08, letterSpacing: -2, maxWidth: 700 }}>
-            Internet access and support for everyday life in Juba.
+          <div style={{ fontSize: 64, fontWeight: 800, lineHeight: 1.06, letterSpacing: -2, maxWidth: 960 }}>
+            Internet, networks and IT for organizations in South Sudan
           </div>
-          <div style={{ marginTop: 22, fontSize: 27, color: "#b9cdee", maxWidth: 700 }}>
-            Wi-Fi vouchers · Home & office internet · Starlink · MikroTik · IT support
+          <div style={{ marginTop: 20, fontSize: 28, color: "#c3c9f5" }}>
+            {`Juba, South Sudan · ${siteConfig.contact.phone}`}
           </div>
         </div>
 
-        <div style={{ display: "flex", gap: 18 }}>
-          {facts.map((fact) => (
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 14 }}>
+          {services.map((service) => (
             <div
-              key={fact}
+              key={service}
               style={{
                 display: "flex",
-                padding: "12px 24px",
+                padding: "10px 22px",
                 borderRadius: 999,
-                background: "rgba(255, 255, 255, 0.14)",
-                border: "1px solid rgba(255, 255, 255, 0.28)",
-                fontSize: 26,
+                background: "rgba(255, 255, 255, 0.1)",
+                border: "1px solid rgba(255, 255, 255, 0.25)",
+                fontSize: 24,
               }}
             >
-              {fact}
+              {service}
             </div>
           ))}
         </div>
