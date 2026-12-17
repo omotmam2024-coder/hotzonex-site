@@ -1,7 +1,7 @@
 # Hotzonex IT Solutions website
 
 Company site for **Hotzonex IT Solutions**: business and home internet, Starlink installation, network
-installation and cabling, MikroTik and Wi-Fi hotspot systems, CCTV, computer sales and repair, IT support, and
+installation and cabling, MikroTik and Wi-Fi hotspot systems, CCTV, IT support, and
 website and software development in Juba, South Sudan. Every page leads visitors to **Request a quote**.
 
 Live at <https://www.hotzonex.dev>. Built with Next.js 16 (App Router), React 19, TypeScript and Tailwind CSS 4.

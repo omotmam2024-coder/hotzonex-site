@@ -7,7 +7,7 @@ import { phoneHref, siteConfig, whatsappHref } from "@/config/site";
 export const metadata: Metadata = {
   title: "Request a quote",
   description:
-    "Request a quote from Hotzonex IT Solutions for internet, Starlink, networking, MikroTik hotspots, CCTV, computers, IT support or a website in South Sudan.",
+    "Request a quote from Hotzonex IT Solutions for internet, Starlink, networking, MikroTik hotspots, CCTV, IT support or a website in South Sudan.",
   alternates: { canonical: "/contact" },
 };
 

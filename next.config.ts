@@ -45,6 +45,8 @@ const nextConfig: NextConfig = {
       { source: "/services/wifi-hotspot-vouchers", destination: "/services/mikrotik-configuration-hotspot", permanent: true },
       { source: "/services/home-office-internet", destination: "/services/business-home-internet", permanent: true },
       { source: "/services/network-setup-it-support", destination: "/services/network-installation-cabling", permanent: true },
+      { source: "/services/it-support-consultancy", destination: "/services/it-support", permanent: true },
+      { source: "/services/computer-sales-repair", destination: "/services", permanent: true },
       // The blog and site search were retired; send old links somewhere useful.
       { source: "/blog/:path*", destination: "/", permanent: true },
       { source: "/search", destination: "/", permanent: true },

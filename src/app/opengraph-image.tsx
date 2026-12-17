@@ -15,7 +15,7 @@ export default async function OpengraphImage() {
   const mark = await readFile(join(process.cwd(), "public/brand/hotzonex-mark.svg"));
   const markSrc = `data:image/svg+xml;base64,${mark.toString("base64")}`;
 
-  const services = ["Business internet", "Starlink", "Networks & MikroTik", "CCTV", "Computers", "Websites"];
+  const services = ["Business internet", "Starlink", "Networks & MikroTik", "CCTV", "IT support", "Websites"];
 
   return new ImageResponse(
     (

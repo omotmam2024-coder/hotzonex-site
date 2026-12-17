@@ -1,6 +1,6 @@
 import type { SiteImage } from "@/lib/images";
 
-export type ServiceIcon = "globe" | "satellite" | "network" | "router" | "cctv" | "laptop" | "headset" | "code";
+export type ServiceIcon = "globe" | "satellite" | "network" | "router" | "cctv" | "headset" | "code";
 
 export type Service = {
   slug: string;
@@ -174,7 +174,7 @@ const services: Service[] = [
     title: "CCTV & security systems",
     shortTitle: "CCTV & security",
     icon: "cctv",
-    image: "servicesWall",
+    image: "desk",
     summary:
       "CCTV cameras and recorders for offices, shops, compounds and homes, with viewing on your phone and a clear handover to your team.",
     problems: [
@@ -193,50 +193,25 @@ const services: Service[] = [
     faqs: [],
   },
   {
-    slug: "computer-sales-repair",
-    title: "Computer sales & repair",
-    shortTitle: "Computers & repair",
-    icon: "laptop",
-    image: "workstations",
-    summary:
-      "Laptops, desktops and accessories for offices and individuals, plus diagnosis and repair of computers that are slow, broken or infected.",
-    problems: [
-      "A laptop that will not start, overheats or is too slow to work on.",
-      "Viruses, lost files or a broken screen.",
-      "A new team that needs computers set up and ready.",
-    ],
-    included: [
-      "Computer and accessory supply",
-      "Hardware diagnosis and repair",
-      "Windows installation, updates and antivirus",
-      "Data backup and recovery where possible",
-    ],
-    audience: "Offices, schools, students and households across Juba.",
-    keywords: ["computer repair Juba", "laptop shop Juba", "computer sales South Sudan"],
-    faqs: [],
-  },
-  {
-    slug: "it-support-consultancy",
-    title: "IT support & consultancy",
+    slug: "it-support",
+    title: "IT support",
     shortTitle: "IT support",
     icon: "headset",
     image: "equipment",
     summary:
-      "An IT partner on call: troubleshooting, software and system support, email setup and practical advice for organizations without a full IT team.",
+      "An IT partner on call: troubleshooting, software and system support, and email setup for organizations without a full IT team.",
     problems: [
       "No in-house IT staff, so small problems stop the whole office.",
       "Email, printers and shared files that never quite work.",
-      "You need advice before buying equipment or internet.",
     ],
     included: [
       "On-site and remote troubleshooting",
       "Software, email and system setup",
       "Printer, file-sharing and backup setup",
-      "IT planning and equipment advice",
       "Monthly support arrangements on request",
     ],
     audience: "NGOs, small businesses, schools and government offices that need dependable IT help.",
-    keywords: ["IT support Juba", "IT company South Sudan", "IT consultancy Juba"],
+    keywords: ["IT support Juba", "IT company South Sudan"],
     faqs: [
       {
         question: "Do you offer monthly support contracts?",
@@ -275,14 +250,14 @@ export const siteConfig = {
   shortName: "Hotzonex",
   tagline: "Internet, networks and IT for organizations in South Sudan",
   description:
-    "Hotzonex IT Solutions installs business internet, Starlink, MikroTik and Wi-Fi hotspot systems, networks, CCTV and computers, and builds websites and software for organizations and homes in Juba, South Sudan.",
+    "Hotzonex IT Solutions installs business internet, Starlink, MikroTik and Wi-Fi hotspot systems, networks and CCTV, and builds websites and software for organizations and homes in Juba, South Sudan.",
   url: "https://www.hotzonex.dev",
   contact: {
     phone: "+211 924 904 216",
     email: "omotmam2024@gmail.com",
     whatsapp: "+211 924 904 216",
     address: "Juba, South Sudan",
-    hours: "Every day, 8:00 AM – 10:00 PM",
+    hours: "Every day, 8:00 AM – 5:00 PM",
   },
   services,
   industries: [
@@ -291,14 +266,14 @@ export const siteConfig = {
       title: "NGOs & UN agencies",
       summary: "Reliable connectivity for offices, compounds and field sites, with fast local support.",
       needs: ["Starlink at field sites", "Compound-wide Wi-Fi", "Secure office networks", "Ongoing IT support"],
-      services: ["starlink-installation-activation", "network-installation-cabling", "it-support-consultancy"],
+      services: ["starlink-installation-activation", "network-installation-cabling", "it-support"],
     },
     {
       slug: "government",
       title: "Government & institutions",
-      summary: "Networks, computers and systems for ministries, commissions and public offices.",
-      needs: ["Office networks", "Computer supply", "Websites and records systems", "Training and handover"],
-      services: ["network-installation-cabling", "computer-sales-repair", "website-software-development"],
+      summary: "Networks, systems and IT support for ministries, commissions and public offices.",
+      needs: ["Office networks", "IT support", "Websites and records systems", "Training and handover"],
+      services: ["network-installation-cabling", "it-support", "website-software-development"],
     },
     {
       slug: "hospitality",
@@ -310,22 +285,22 @@ export const siteConfig = {
     {
       slug: "education",
       title: "Schools & universities",
-      summary: "Internet for classrooms and computer labs, managed fairly for staff and students.",
-      needs: ["Campus Wi-Fi", "Computer labs", "Student and staff access control", "School website"],
-      services: ["business-home-internet", "mikrotik-configuration-hotspot", "computer-sales-repair"],
+      summary: "Internet for classrooms and offices, managed fairly for staff and students.",
+      needs: ["Campus Wi-Fi", "Network cabling", "Student and staff access control", "School website"],
+      services: ["business-home-internet", "mikrotik-configuration-hotspot", "network-installation-cabling"],
     },
     {
       slug: "business",
       title: "Businesses & shops",
       summary: "Internet, security and an online presence that help your business grow.",
-      needs: ["Dependable internet", "CCTV", "Computers and repairs", "A professional website"],
+      needs: ["Dependable internet", "CCTV", "IT support", "A professional website"],
       services: ["business-home-internet", "cctv-security-systems", "website-software-development"],
     },
     {
       slug: "homes",
       title: "Homes & residences",
       summary: "Fast home internet and Wi-Fi that reaches every room, installed properly.",
-      needs: ["Home internet or Starlink", "Whole-house Wi-Fi", "CCTV", "Computer repair"],
+      needs: ["Home internet or Starlink", "Whole-house Wi-Fi", "CCTV"],
       services: ["business-home-internet", "starlink-installation-activation", "cctv-security-systems"],
     },
   ] satisfies Industry[],
@@ -340,7 +315,7 @@ export const siteConfig = {
   ],
   reasons: [
     { title: "Local team in Juba", text: "Our technicians are here, so we reach you quickly and know local conditions." },
-    { title: "One partner for all IT", text: "Internet, networks, security, computers and software from one accountable team." },
+    { title: "One partner for all IT", text: "Internet, networks, security and software from one accountable team." },
     { title: "Clear written quotes", text: "You see the equipment, price and timeline before any work starts." },
     { title: "Support after handover", text: "We document every installation and stay available when you need help." },
   ],

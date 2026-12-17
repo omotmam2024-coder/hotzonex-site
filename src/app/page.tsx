@@ -23,8 +23,8 @@ export default function HomePage() {
               Internet, networks and IT for organizations in South Sudan
             </h1>
             <p className="mt-6 max-w-xl text-lg leading-8 text-deep-muted">
-              We install business internet and Starlink, build office networks and Wi-Fi hotspots, fit CCTV, supply and
-              repair computers, and develop websites, then stay on call to support them.
+              We install business internet and Starlink, build office networks and Wi-Fi hotspots, fit CCTV and develop
+              websites, then stay on call to support them.
             </p>
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
               <Button variant="secondary" size="lg" asChild>
@@ -59,7 +59,7 @@ export default function HomePage() {
 
       {/* What we install, at a glance: the capability strip under the hero. */}
       <section aria-label="Our services" className="border-b border-border">
-        <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-4 px-4 py-8 sm:grid-cols-4 sm:px-6 lg:px-8">
+        <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-x-6 gap-y-4 px-4 py-8 sm:grid-cols-3 sm:px-6 lg:px-8">
           {siteConfig.services.map((service) => {
             const Icon = serviceIcons[service.icon];
             return (
@@ -84,9 +84,9 @@ export default function HomePage() {
             id="services-heading"
             eyebrow="What we do"
             title="One IT partner for your whole site"
-            intro="From the internet connection to the computers on each desk, we plan, install and support the technology your team depends on."
+            intro="From the internet connection to the network in every room, we plan, install and support the technology your team depends on."
           />
-          <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {siteConfig.services.map((service) => (
               <li key={service.slug}>
                 <ServiceCard service={service} />

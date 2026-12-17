@@ -5,7 +5,6 @@ import {
   Code,
   Globe,
   Headset,
-  Laptop,
   MessageCircle,
   Network,
   Phone,
@@ -25,7 +24,6 @@ export const serviceIcons: Record<ServiceIcon, LucideIcon> = {
   network: Network,
   router: Router,
   cctv: Cctv,
-  laptop: Laptop,
   headset: Headset,
   code: Code,
 };

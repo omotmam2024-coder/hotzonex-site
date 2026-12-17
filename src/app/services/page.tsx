@@ -8,11 +8,11 @@ import { siteImage } from "@/lib/images";
 export const metadata: Metadata = {
   title: "IT services in Juba, South Sudan",
   description:
-    "Business internet, Starlink installation, network cabling, MikroTik and Wi-Fi hotspots, CCTV, computer sales and repair, IT support and website development in Juba, South Sudan.",
+    "Business internet, Starlink installation, network cabling, MikroTik and Wi-Fi hotspots, CCTV, IT support and website development in Juba, South Sudan.",
   alternates: { canonical: "/services" },
 };
 
-const wall = siteImage("servicesWall");
+const wall = siteImage("workstations");
 
 export default function ServicesPage() {
   return (
@@ -22,7 +22,7 @@ export default function ServicesPage() {
           <p className="eyebrow">Services</p>
           <h1 className="mt-2 text-4xl font-black sm:text-5xl">Everything your organization needs to stay connected</h1>
           <p className="mt-5 max-w-xl text-lg leading-8">
-            Eight services, one team. We plan the work with you, install it properly and support it afterwards, whether
+            Six services, one team. We plan the work with you, install it properly and support it afterwards, whether
             it is one office or a compound with several buildings.
           </p>
         </div>
@@ -37,7 +37,7 @@ export default function ServicesPage() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6 lg:px-8 lg:pb-24" aria-label="All services">
-        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {siteConfig.services.map((service) => (
             <li key={service.slug}>
               <ServiceCard service={service} />

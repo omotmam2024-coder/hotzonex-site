@@ -9,7 +9,7 @@ import { siteImage } from "@/lib/images";
 export const metadata: Metadata = {
   title: "About us",
   description:
-    "Hotzonex IT Solutions is a Juba-based IT company providing internet, networking, security, computer and software services to organizations and homes across South Sudan.",
+    "Hotzonex IT Solutions is a Juba-based IT company providing internet, networking, security, IT support and software services to organizations and homes across South Sudan.",
   alternates: { canonical: "/about" },
 };
 
@@ -29,8 +29,8 @@ export default function AboutPage() {
               Wi-Fi to the city, and grew into a full IT company serving offices, NGOs, institutions and homes.
             </p>
             <p>
-              Today our team installs internet and Starlink, builds networks and Wi-Fi hotspot systems, fits CCTV, supplies
-              and repairs computers, and develops websites and software, all from one office, with one point of contact.
+              Today our team installs internet and Starlink, builds networks and Wi-Fi hotspot systems, fits CCTV, provides
+              IT support, and develops websites and software, all from one office, with one point of contact.
             </p>
           </div>
         </div>
