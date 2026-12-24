@@ -5,22 +5,23 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-sm font-bold transition-[color,background-color,border-color,filter] disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-semibold transition-[color,background-color,border-color,box-shadow] active:shadow-[inset_0_2px_3px_rgb(0_0_0/0.2)] disabled:pointer-events-none disabled:opacity-60",
   {
     variants: {
       variant: {
-        primary: "bg-primary text-primary-foreground hover:bg-deep",
-        secondary: "bg-accent text-accent-foreground hover:brightness-95",
-        outline: "border border-foreground/25 bg-card text-foreground hover:border-foreground/60",
-        /** A hollow button for the blue sections. */
-        inverse: "border border-primary-foreground/60 text-primary-foreground hover:bg-primary-foreground/10",
+        primary: "bg-primary text-primary-foreground hover:bg-[#1b3592]",
+        /** The main action on the ink bands. */
+        light: "bg-ink-foreground text-ink hover:bg-white",
+        outline: "border border-foreground/30 bg-transparent text-foreground hover:border-foreground",
+        /** A hollow button for the ink bands. */
+        inverse: "border border-ink-foreground/45 text-ink-foreground hover:border-ink-foreground",
         ghost: "text-foreground hover:bg-muted",
       },
       size: {
-        default: "h-11 px-5",
-        sm: "h-9 px-4",
-        lg: "h-12 px-6 text-base",
-        icon: "h-10 w-10",
+        default: "h-11 px-5 text-[0.95rem]",
+        sm: "h-10 px-4 text-sm",
+        lg: "h-[3.25rem] px-6 text-base",
+        icon: "h-11 w-11",
       },
     },
     defaultVariants: {

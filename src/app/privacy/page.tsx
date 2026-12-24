@@ -36,15 +36,15 @@ const sections = [
 
 export default function PrivacyPage() {
   return (
-    <div className="mx-auto max-w-3xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
-      <h1 className="text-4xl font-black">Privacy policy</h1>
+    <div className="wrap max-w-[52rem] pb-20 pt-14 lg:pb-28 lg:pt-20">
+      <h1 className="text-[clamp(2.4rem,5vw,4rem)] leading-[1.03] tracking-[-0.02em]">Privacy policy</h1>
       <div className="mt-10 space-y-10">
         {sections.map((section) => (
           <section key={section.title}>
-            <h2 className="text-xl font-extrabold">{section.title}</h2>
-            <ul className="mt-4 list-disc space-y-3 pl-5 marker:text-primary">
+            <h2 className="text-2xl">{section.title}</h2>
+            <ul className="mt-4 list-disc space-y-3 pl-5 marker:text-copper">
               {section.items.map((item) => (
-                <li key={item} className="text-base leading-7 text-muted-foreground">
+                <li key={item} className="text-lg leading-8 text-muted-foreground">
                   {item}
                 </li>
               ))}

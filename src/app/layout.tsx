@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
-import { Archivo } from "next/font/google";
+import { Figtree } from "next/font/google";
 
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
@@ -8,12 +8,11 @@ import { LeadTracking } from "@/components/lead-tracking";
 import { siteConfig } from "@/config/site";
 import "./globals.css";
 
-// Headings and prices. Body text uses the device's own font (see globals.css), so only
-// this one font file is downloaded. The width axis gives the wide poster headlines.
-const displayFont = Archivo({
-  variable: "--font-display",
+// One variable font for headings and body text (a single file, weights 300-900).
+const figtree = Figtree({
+  variable: "--font-figtree",
   subsets: ["latin"],
-  axes: ["wdth"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -97,7 +96,7 @@ const businessJsonLd = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${displayFont.variable} h-full antialiased`}>
+    <html lang="en" className={`${figtree.variable} h-full antialiased`}>
       <body className="min-h-full bg-background text-foreground">
         <script
           type="application/ld+json"

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 import { FaqClient, type Faq } from "@/components/faq-client";
-import { QuoteSection } from "@/components/sections";
+import { PageIntro, QuoteSection } from "@/components/sections";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
@@ -34,15 +34,12 @@ export default function FaqPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd).replace(/</g, "\\u003c") }}
       />
-      <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
-        <p className="eyebrow">FAQ</p>
-        <h1 className="mt-2 text-4xl font-black sm:text-5xl">Frequently asked questions</h1>
-        <p className="mt-5 max-w-2xl text-lg leading-8">
-          Common questions about quotes, installation and support. Cannot find your answer? Send us a message.
-        </p>
-        <div className="mt-10">
-          <FaqClient faqs={faqs} />
-        </div>
+      <PageIntro
+        title="Frequently asked questions"
+        intro="Common questions about quotes, installation and support. Cannot find your answer? Send us a message."
+      />
+      <div className="wrap max-w-[56rem] pb-20 lg:pb-28">
+        <FaqClient faqs={faqs} />
       </div>
       <QuoteSection />
     </>

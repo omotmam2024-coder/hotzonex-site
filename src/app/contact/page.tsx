@@ -21,40 +21,39 @@ const channels = [
 
 export default function ContactPage() {
   return (
-    <div className="mx-auto grid max-w-6xl gap-12 px-4 py-14 sm:px-6 lg:grid-cols-[0.75fr_1.25fr] lg:px-8 lg:py-20">
-      <div>
-        <p className="eyebrow">Contact</p>
-        <h1 className="mt-2 text-4xl font-black sm:text-5xl">Request a quote</h1>
-        <p className="mt-5 text-lg leading-8">
-          Tell us what you need and where. Our team will contact you to discuss the site and send a written quote.
+    <div className="wrap grid gap-14 pb-20 pt-14 lg:grid-cols-12 lg:pb-28 lg:pt-20">
+      <div className="lg:col-span-5">
+        <h1 className="text-[clamp(2.4rem,5.6vw,4.5rem)] leading-[1.02] tracking-[-0.02em]">Request a quote</h1>
+        <p className="mt-6 max-w-md text-lg leading-8 sm:text-xl sm:leading-9">
+          Tell us what you need and where. We will contact you to discuss the site and send a written quote.
         </p>
 
-        <ul className="mt-10 space-y-5">
+        <dl className="mt-12 border-t border-foreground/80">
           {channels.map((channel) => (
-            <li key={channel.label} className="flex items-start gap-4">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                <channel.icon className="h-5 w-5" aria-hidden />
-              </span>
-              <div>
-                <p className="text-sm font-semibold text-foreground">{channel.label}</p>
+            <div key={channel.label} className="grid grid-cols-[6.5rem_1fr] gap-4 border-b border-border py-4">
+              <dt className="flex items-center gap-2 text-base text-muted-foreground">
+                <channel.icon className="h-4 w-4" aria-hidden />
+                {channel.label}
+              </dt>
+              <dd className="min-w-0 text-lg">
                 {channel.href ? (
                   <a
                     href={channel.href}
                     {...(channel.external ? { target: "_blank", rel: "noreferrer" } : {})}
-                    className="break-all text-base text-primary underline-offset-4 hover:underline"
+                    className="break-words font-semibold text-foreground underline decoration-1 underline-offset-[0.22em] hover:text-primary hover:decoration-2"
                   >
                     {channel.value}
                   </a>
                 ) : (
-                  <p className="text-base">{channel.value}</p>
+                  <span className="text-foreground">{channel.value}</span>
                 )}
-              </div>
-            </li>
+              </dd>
+            </div>
           ))}
-        </ul>
+        </dl>
       </div>
 
-      <div id="quote" className="scroll-mt-32">
+      <div id="quote" className="scroll-mt-24 lg:col-span-7">
         <QuoteForm />
       </div>
     </div>

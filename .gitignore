@@ -43,3 +43,6 @@ lintlog.txt
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Taste Skill working files
+.taste-skill/

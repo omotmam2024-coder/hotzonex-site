@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 
-import { QuoteSection } from "@/components/sections";
+import { PageIntro, QuoteSection } from "@/components/sections";
 import { getService, siteConfig } from "@/config/site";
 import { siteImage } from "@/lib/images";
 
@@ -18,23 +18,20 @@ export default function ProjectsPage() {
 
   return (
     <>
-      <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
-        <p className="eyebrow">Projects</p>
-        <h1 className="mt-2 max-w-3xl text-4xl font-black sm:text-5xl">Work we have delivered</h1>
-      </section>
-      <ul className="mx-auto grid max-w-6xl gap-8 px-4 pb-16 sm:px-6 md:grid-cols-2 lg:px-8 lg:pb-24">
+      <PageIntro title="Work we have delivered" />
+      <ul className="wrap grid gap-x-12 gap-y-16 pb-20 md:grid-cols-2 lg:pb-28">
         {siteConfig.projects.map((project) => {
           const image = project.image ? siteImage(project.image) : null;
           return (
-            <li key={`${project.client}-${project.year}`} className="overflow-hidden rounded-2xl border border-border bg-card">
+            <li key={`${project.client}-${project.year}`}>
               {image && (
                 <Image src={image.src} alt={image.alt} placeholder="blur" sizes="(max-width: 768px) 100vw, 560px" className="aspect-video w-full object-cover" />
               )}
-              <div className="p-6">
-                <p className="text-sm font-semibold text-primary">
+              <div className="pt-6">
+                <p className="text-sm font-semibold text-copper">
                   {project.sector}, {project.location}, {project.year}
                 </p>
-                <h2 className="mt-2 text-2xl font-extrabold">{project.client}</h2>
+                <h2 className="mt-2 text-2xl">{project.client}</h2>
                 <p className="mt-1 text-sm font-medium text-foreground">{getService(project.service)?.title}</p>
                 <h3 className="mt-5 text-sm font-bold text-foreground">The challenge</h3>
                 <p className="mt-1 text-base leading-7">{project.challenge}</p>
