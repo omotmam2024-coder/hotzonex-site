@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 const initialState: QuoteState = { status: "idle" };
 
 const fieldClass =
-  "mt-1.5 block w-full rounded-lg border border-border bg-background px-3.5 py-2.5 text-base text-foreground shadow-xs outline-none placeholder:text-muted-foreground/70 focus:border-primary focus:ring-2 focus:ring-primary/20 aria-invalid:border-error";
+  "mt-2 block w-full rounded-md border border-foreground/25 bg-background px-3.5 py-3 text-base text-foreground outline-none placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary/25 aria-invalid:border-error";
 
 /**
  * The quote request form. Each request is emailed to Hotzonex by the requestQuote
@@ -29,10 +29,10 @@ export function QuoteForm({ service, className }: { service?: string; className?
 
   if (state.status === "sent") {
     return (
-      <div className={cn("rounded-2xl border border-success/30 bg-success/5 p-8 text-center", className)} role="status">
-        <CheckCircle2 className="mx-auto h-12 w-12 text-success" aria-hidden />
-        <h3 className="mt-4 text-2xl font-extrabold">Thank you. Your request has been sent.</h3>
-        <p className="mx-auto mt-3 max-w-md text-base leading-7">
+      <div className={cn("border border-success/40 bg-card p-8 sm:p-10", className)} role="status">
+        <CheckCircle2 className="h-10 w-10 text-success" aria-hidden />
+        <h3 className="mt-4 text-2xl">Thank you. Your request has been sent.</h3>
+        <p className="mt-3 max-w-md text-base leading-7">
           A member of the Hotzonex team will call or message you during office hours ({siteConfig.contact.hours.toLowerCase()}) to
           discuss your needs.
         </p>
@@ -57,7 +57,7 @@ export function QuoteForm({ service, className }: { service?: string; className?
     state.errors?.[field] ? { "aria-invalid": true, "aria-describedby": `${field}-error` } : {};
 
   return (
-    <form action={formAction} className={cn("rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-8", className)} noValidate>
+    <form action={formAction} className={cn("border border-border bg-card p-6 sm:p-9", className)} noValidate>
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="quote-name" className="text-sm font-semibold text-foreground">
@@ -156,10 +156,10 @@ export function QuoteForm({ service, className }: { service?: string; className?
       <input ref={startedRef} type="hidden" name="started" />
 
       {state.status === "error" && state.message && (
-        <div className="mt-6 rounded-xl border border-error/30 bg-error/5 p-4" role="alert">
+        <div className="mt-6 border border-error/40 bg-error/5 p-4" role="alert">
           <p className="text-sm font-medium text-error">{state.message}</p>
           {state.fallbackHref && (
-            <Button asChild className="mt-3 bg-[#25D366] text-deep hover:bg-[#1fb65d]">
+            <Button asChild className="mt-3 bg-whatsapp text-white hover:bg-[#0e7a40]">
               <a href={state.fallbackHref} target="_blank" rel="noreferrer">
                 <MessageCircle className="h-4 w-4" aria-hidden />
                 Send on WhatsApp
@@ -173,7 +173,7 @@ export function QuoteForm({ service, className }: { service?: string; className?
         <Button type="submit" size="lg" disabled={pending} className="w-full sm:w-auto">
           {pending ? "Sending…" : "Request a free quote"}
         </Button>
-        <p className="text-xs leading-5 text-muted-foreground sm:max-w-xs">
+        <p className="text-sm leading-6 text-muted-foreground sm:max-w-xs">
           We use your details only to reply to this request. See our{" "}
           <a href="/privacy" className="underline underline-offset-2">
             privacy policy

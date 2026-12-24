@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { PageIntro } from "@/components/sections";
 import { guides } from "@/lib/guides";
 
 export const metadata: Metadata = {
@@ -10,20 +11,24 @@ export const metadata: Metadata = {
 
 export default function GuidesPage() {
   return (
-    <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
-      <h1 className="max-w-3xl text-4xl font-extrabold text-foreground sm:text-5xl">Internet and WiFi guides for South Sudan.</h1>
-      <div className="mt-12 grid gap-6 lg:grid-cols-2">
-        {guides.map((guide) => (
-          <article key={guide.slug} className="rounded-2xl border border-border bg-card p-6">
-            <h2 className="text-2xl font-extrabold text-foreground">
-              <Link href={`/guides/${guide.slug}`} prefetch={false} className="hover:underline">
-                {guide.title}
-              </Link>
-            </h2>
-            <p className="mt-3 text-sm leading-6 text-muted-foreground">{guide.description}</p>
-          </article>
-        ))}
+    <>
+      <PageIntro title="Internet and Wi-Fi guides for South Sudan" />
+      <div className="wrap pb-20 lg:pb-28">
+        <ul className="grid gap-x-12 border-t border-foreground/80 lg:grid-cols-2">
+          {guides.map((guide) => (
+            <li key={guide.slug} className="border-b border-border">
+              <article className="py-8">
+                <h2 className="text-[clamp(1.5rem,2.6vw,2rem)] leading-[1.12]">
+                  <Link href={`/guides/${guide.slug}`} prefetch={false} className="decoration-2 underline-offset-[0.2em] hover:text-primary hover:underline">
+                    {guide.title}
+                  </Link>
+                </h2>
+                <p className="mt-3 max-w-xl text-lg leading-8">{guide.description}</p>
+              </article>
+            </li>
+          ))}
+        </ul>
       </div>
-    </div>
+    </>
   );
 }

@@ -1,32 +1,30 @@
 @import "tailwindcss";
 
-/* Hotzonex IT Solutions: royal blue for the brand and links, deep indigo for the
-   hero and footer, and lime reserved for the main action on dark backgrounds. */
+/* Hotzonex IT Solutions. Colours come from the Juba office itself: the royal blue of the
+   reception panels and signage, the warm floor, and the copper of a network cable. The
+   deep ink is the shadow inside the doorway: the openings, the process band and the footer. */
 :root {
   --background: #ffffff;
-  --foreground: #10153f;
-  --muted: #eef0f7;
-  --muted-foreground: #4b5170;
+  --foreground: #141821;
+  /* The warm stone of the office floor, for quiet bands between white ones. */
+  --muted: #f2f0eb;
+  --muted-foreground: #4b515d;
   --card: #ffffff;
-  --card-foreground: #10153f;
-  --primary: #3a4fd7;
+  --card-foreground: #141821;
+  --primary: #2342b0;
   --primary-foreground: #ffffff;
-  /* Secondary text on the blue sections. */
-  --primary-muted: #dfe3ff;
-  --secondary: #eef0f7;
-  --secondary-foreground: #10153f;
-  --accent: #d6f24b;
-  --accent-foreground: #10153f;
-  --deep: #161c5c;
-  --deep-foreground: #ffffff;
-  --deep-muted: #c3c9f5;
-  --border: #dde1ef;
+  --copper: #a94f1c;
+  --copper-light: #e8955c;
+  --ink: #10141d;
+  --ink-foreground: #f4f2ee;
+  --ink-muted: #b8beca;
+  --ink-line: #2a303c;
+  --border: #e1ddd5;
+  --whatsapp: #128c4a;
   --success: #15803d;
   --warning: #b45309;
   --error: #b91c1c;
-  --ring: #3a4fd7;
-  /* The device's own UI font: nothing to download on a slow connection. */
-  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ring: #2342b0;
 }
 
 @theme inline {
@@ -38,21 +36,19 @@
   --color-card-foreground: var(--card-foreground);
   --color-primary: var(--primary);
   --color-primary-foreground: var(--primary-foreground);
-  --color-primary-muted: var(--primary-muted);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-deep: var(--deep);
-  --color-deep-foreground: var(--deep-foreground);
-  --color-deep-muted: var(--deep-muted);
+  --color-copper: var(--copper);
+  --color-copper-light: var(--copper-light);
+  --color-ink: var(--ink);
+  --color-ink-foreground: var(--ink-foreground);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-line: var(--ink-line);
   --color-border: var(--border);
+  --color-whatsapp: var(--whatsapp);
   --color-success: var(--success);
   --color-warning: var(--warning);
   --color-error: var(--error);
   --color-ring: var(--ring);
-  --font-sans: var(--font-sans);
-  --font-display: var(--font-display);
+  --font-sans: var(--font-figtree), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 html {
@@ -65,6 +61,12 @@ body {
   font-family: var(--font-sans);
 }
 
+::selection {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+
+/* Reduced motion keeps colour changes but drops movement. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -73,10 +75,8 @@ body {
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+    animation: none !important;
+    transition-property: color, background-color, border-color, opacity !important;
   }
 }
 
@@ -91,36 +91,51 @@ body {
   h4,
   h5,
   h6 {
-    @apply font-bold tracking-[-0.01em] text-foreground;
-    font-family: var(--font-display), var(--font-sans), Arial, sans-serif;
-    font-stretch: 112%;
+    @apply text-foreground;
+    font-weight: 800;
+    letter-spacing: -0.012em;
     text-wrap: balance;
   }
 
   p {
     @apply text-muted-foreground;
+    text-wrap: pretty;
   }
 
   a {
     @apply transition-colors;
+    text-underline-offset: 0.2em;
   }
 
   /* One visible focus style for every link and control that does not set its own. */
   :focus-visible {
     outline: 2px solid var(--ring);
-    outline-offset: 2px;
+    outline-offset: 3px;
   }
 }
 
 @layer components {
-  /* Headline-style text that is not a heading element (prices, figures). */
-  .font-display {
-    font-family: var(--font-display), var(--font-sans), Arial, sans-serif;
-    font-stretch: 112%;
+  /* The page width and side gutters, shared by every section. */
+  .wrap {
+    @apply mx-auto w-full max-w-[78rem] px-4 sm:px-6 lg:px-10;
   }
 
-  /* Small label above a section heading ("What we do"). */
-  .eyebrow {
-    @apply text-sm font-semibold text-primary;
+  /* On the ink bands: light text, copper focus ring. */
+  .on-ink {
+    @apply bg-ink text-ink-foreground;
+    --ring: var(--copper-light);
+  }
+
+  .on-ink :is(h1, h2, h3, h4) {
+    @apply text-ink-foreground;
+  }
+
+  .on-ink p {
+    @apply text-ink-muted;
+  }
+
+  /* An underlined text link that thickens on hover. */
+  .text-link {
+    @apply font-semibold text-primary underline decoration-1 underline-offset-[0.22em] hover:decoration-2;
   }
 }
